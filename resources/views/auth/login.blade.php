@@ -12,8 +12,8 @@
             <div class="card-header text-center" style="border: none;">
                 <div style="display: inline-block; margin-bottom: 1rem;">
                     <img src="{{ asset('storage/logo.png') }}" alt="Logo" class="logo-bg-white" style="height: 80px; width: auto;">
-                </div>
-                <h2>تسجيل الدخول test</h2>
+                </div>  
+                <h2>تسجيل الدخول</h2>
                 <p style="color: var(--gray-600); font-size: 0.9rem;">نظام استعارة الأدوات والمعدات التعليمية</p>
             </div>
 
