@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Major, Level, Department, Hall, ToolType, LoanDetailKey};
+use App\Models\{AppSetting, Major, Level, Department, Hall, ToolType, LoanDetailKey};
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Services\SqliteBackupService;
+use Throwable;
 
 class SettingsController extends Controller
 {
@@ -17,8 +19,31 @@ class SettingsController extends Controller
         $halls = Hall::all();
         $toolTypes = ToolType::all();
         $loanDetailKeys = LoanDetailKey::all();
+        $loanDetailsPopupEnabled = AppSetting::bool('loan_details_popup_enabled', true);
 
-        return view('admin.settings.index', compact('majors', 'levels', 'departments', 'halls', 'toolTypes', 'loanDetailKeys'));
+        return view('admin.settings.index', compact('majors', 'levels', 'departments', 'halls', 'toolTypes', 'loanDetailKeys', 'loanDetailsPopupEnabled'));
+    }
+
+    public function updateLoanDetailsPopup(Request $request)
+    {
+        $validated = $request->validate([
+            'enabled' => 'required|boolean',
+        ]);
+
+        AppSetting::setBool('loan_details_popup_enabled', (bool) $validated['enabled']);
+
+        return back()->with('success', 'تم تحديث إعداد نافذة تفاصيل طلب الاستعارة بنجاح');
+    }
+
+    public function createBackup(SqliteBackupService $backupService)
+    {
+        try {
+            $backupService->create();
+
+            return back()->with('success', 'تم إنشاء النسخة الاحتياطية على سطح المكتب بنجاح.');
+        } catch (Throwable $exception) {
+            return back()->with('error', $exception->getMessage());
+        }
     }
 
     // Majors
@@ -31,6 +56,9 @@ class SettingsController extends Controller
 
     public function deleteMajor(Major $major)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $major->delete();
         return back()->with('success', 'تم حذف التخصص بنجاح');
     }
@@ -45,6 +73,9 @@ class SettingsController extends Controller
 
     public function deleteLevel(Level $level)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $level->delete();
         return back()->with('success', 'تم حذف المستوى بنجاح');
     }
@@ -59,6 +90,9 @@ class SettingsController extends Controller
 
     public function deleteDepartment(Department $department)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $department->delete();
         return back()->with('success', 'تم حذف القسم بنجاح');
     }
@@ -73,6 +107,9 @@ class SettingsController extends Controller
 
     public function deleteHall(Hall $hall)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $hall->delete();
         return back()->with('success', 'تم حذف القاعة بنجاح');
     }
@@ -91,6 +128,9 @@ class SettingsController extends Controller
 
     public function deleteToolType(ToolType $toolType)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $toolType->delete();
         return back()->with('success', 'تم حذف نوع الأداة بنجاح');
     }
@@ -108,6 +148,9 @@ class SettingsController extends Controller
 
     public function deleteLoanDetailKey(LoanDetailKey $loanDetailKey)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
         $loanDetailKey->delete();
 
         return back()->with('success', 'تم حذف حقل تفاصيل الطلب بنجاح');

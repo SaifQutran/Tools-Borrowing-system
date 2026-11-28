@@ -59,8 +59,8 @@ class LoginRequest extends FormRequest
             ]);
         }
 
-        // Check if user is approved (except for admin)
-        if ($user->role !== 'admin' && !$user->is_approved) {
+        // Check if user is approved (except for admins)
+        if (!$user->isAdmin() && !$user->is_approved) {
             throw ValidationException::withMessages([
                 'login_id' => 'حسابك في انتظار الموافقة من قبل الإدارة.',
             ]);

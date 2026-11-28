@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique()->nullable(); // Make email nullable for non-admin users
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['student', 'staff', 'admin'])->default('student');
+            $table->enum('role', ['student', 'staff', 'admin', 'sub_admin'])->default('student');
             $table->string('academic_number')->nullable()->unique(); // For students
             $table->string('employee_number')->nullable()->unique(); // For staff
             $table->foreignId('major_id')->nullable()->constrained('majors')->onDelete('set null');
@@ -25,6 +25,7 @@ return new class extends Migration
             $table->foreignId('department_id')->nullable()->constrained('departments')->onDelete('set null');
             $table->string('phone');
             $table->boolean('is_approved')->default(false); // Admins approve new accounts
+            $table->boolean('must_change_password')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

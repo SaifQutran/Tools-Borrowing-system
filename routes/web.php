@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ToolController as UserToolController;
 use App\Http\Controllers\User\LoanRequestController;
+use App\Http\Controllers\Auth\PasswordController;
 use Illuminate\Support\Facades\Route;
 
 // Public route
@@ -17,7 +18,7 @@ Route::get('/', function () {
 
     if (auth()->check()) {
 
-        if (auth()->user()->role === 'admin') {
+        if (auth()->user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -32,6 +33,11 @@ Route::get('/tool/{tool}', [UserToolController::class, 'show'])->name('tool.show
 
 // Auth routes
 require __DIR__.'/auth.php';
+
+Route::middleware('auth')->group(function () {
+    Route::get('/change-password', [PasswordController::class, 'edit'])->name('password.change');
+    Route::put('/change-password', [PasswordController::class, 'forceUpdate'])->name('password.change.update');
+});
 
 // User routes (Student/Staff) - require auth and approval
 Route::middleware(['auth', App\Http\Middleware\ApprovedUserMiddleware::class])->group(function () {
@@ -58,6 +64,7 @@ Route::prefix('admin')->middleware(['auth', App\Http\Middleware\AdminMiddleware:
     Route::get('tools/{tool}/qr', [AdminToolController::class, 'downloadQr'])->name('tools.qr');
     
     // Loan requests management
+    Route::get('loans/export', [AdminLoanController::class, 'export'])->name('loans.export');
     Route::get('loans', [AdminLoanController::class, 'index'])->name('loans.index');
     Route::get('loans/data', [AdminLoanController::class, 'getData'])->name('loans.data');
     Route::post('loans/{loan}/approve', [AdminLoanController::class, 'approve'])->name('loans.approve');
@@ -67,12 +74,16 @@ Route::prefix('admin')->middleware(['auth', App\Http\Middleware\AdminMiddleware:
     // User management
     Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
     Route::get('users/data', [AdminUserController::class, 'getData'])->name('users.data');
+    Route::post('users/create-admin', [AdminUserController::class, 'storeAdmin'])->name('users.store-admin');
+    Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
     Route::post('users/{user}/approve', [AdminUserController::class, 'approve'])->name('users.approve');
     Route::post('users/{user}/reject', [AdminUserController::class, 'reject'])->name('users.reject');
     Route::delete('users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
     
     // Settings management
     Route::get('settings', [AdminSettingsController::class, 'index'])->name('settings.index');
+    Route::post('settings/backup', [AdminSettingsController::class, 'createBackup'])->name('settings.backup');
+    Route::post('settings/loan-details-popup', [AdminSettingsController::class, 'updateLoanDetailsPopup'])->name('settings.loan-details-popup.update');
     Route::post('settings/{type}/import', [AdminSettingsController::class, 'import'])->name('settings.import');
     Route::post('settings/majors', [AdminSettingsController::class, 'storeMajor'])->name('settings.majors.store');
     Route::delete('settings/majors/{major}', [AdminSettingsController::class, 'deleteMajor'])->name('settings.majors.delete');

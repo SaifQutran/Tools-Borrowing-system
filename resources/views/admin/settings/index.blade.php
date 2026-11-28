@@ -16,9 +16,35 @@
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
 
+        @if(session('error'))
+            <div class="alert" style="background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 6px;">{{ session('error') }}</div>
+        @endif
+
         @if($errors->any())
             <div class="alert" style="background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;">{{ $errors->first() }}</div>
         @endif
+
+        <div class="card">
+            <div class="card-header">نافذة تفاصيل طلب الاستعارة</div>
+            <form method="POST" action="{{ route('admin.settings.loan-details-popup.update') }}">
+                @csrf
+                <input type="hidden" name="enabled" value="0">
+                <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <input type="checkbox" name="enabled" value="1" {{ $loanDetailsPopupEnabled ? 'checked' : '' }} style="width: 1.15rem; height: 1.15rem;">
+                    <span>تشغيل نافذة تفاصيل طلب الاستعارة للمستخدمين</span>
+                </label>
+                <button type="submit" class="btn btn-primary mt-2">حفظ الإعداد</button>
+            </form>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+            <div class="card-header">النسخ الاحتياطي لقاعدة البيانات</div>
+            <p>إنشاء نسخة من قاعدة البيانات على سطح المكتب باسم <strong>نسخة احتياطية.sqlite</strong>. يتم تحديث النسخة تلقائياً مرة أسبوعياً.</p>
+            <form method="POST" action="{{ route('admin.settings.backup') }}">
+                @csrf
+                <button type="submit" class="btn btn-primary">إنشاء نسخة احتياطية الآن</button>
+            </form>
+        </div>
 
         <div class="grid grid-2">
             <!-- Majors -->
@@ -44,11 +70,13 @@
                     @foreach($majors as $major)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $major->name }}</span>
-                            <form method="POST" action="{{ route('admin.settings.majors.delete', $major) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.majors.delete', $major) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -77,11 +105,13 @@
                     @foreach($levels as $level)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $level->name }}</span>
-                            <form method="POST" action="{{ route('admin.settings.levels.delete', $level) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.levels.delete', $level) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -110,11 +140,13 @@
                     @foreach($departments as $dept)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $dept->name }}</span>
-                            <form method="POST" action="{{ route('admin.settings.departments.delete', $dept) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.departments.delete', $dept) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -144,12 +176,13 @@
                     @foreach($toolTypes as $type)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $type->name }} - {{ $type->shortcut }}</span>
-                            
-                            <form method="POST" action="{{ route('admin.settings.tool-types.delete', $type) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.tool-types.delete', $type) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -178,11 +211,13 @@
                     @foreach($halls as $hall)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $hall->name }}</span>
-                            <form method="POST" action="{{ route('admin.settings.halls.delete', $hall) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.halls.delete', $hall) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -216,11 +251,13 @@
                     @foreach($loanDetailKeys as $key)
                         <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--gray-200);">
                             <span>{{ $key->name }} - {{ $key->value_type === 'hall' ? 'قاعة' : 'نص' }}</span>
-                            <form method="POST" action="{{ route('admin.settings.loan-detail-keys.delete', $key) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
-                            </form>
+                            @if(auth()->user()->isSuperAdmin())
+                                <form method="POST" action="{{ route('admin.settings.loan-detail-keys.delete', $key) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">حذف</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>

@@ -10,7 +10,7 @@ class ApprovedUserMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->check() && auth()->user()->role !== 'admin' && !auth()->user()->is_approved) {
+        if (auth()->check() && !auth()->user()->isAdmin() && !auth()->user()->is_approved) {
             auth()->logout();
             return redirect()->route('login')->with('error', 'حسابك في انتظار الموافقة من قبل الإدارة');
         }

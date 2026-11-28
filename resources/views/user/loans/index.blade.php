@@ -14,9 +14,9 @@
                 <h2 style="color: var(--white); margin: 0;">نظام استعارة الأدوات</h2>
             </div>
             <div style="display: flex; gap: 1rem; align-items: center;">
-                <a href="{{ route('dashboard') }}" class="nav-link">الرئيسية</a>
-                <a href="{{ route('tools.index') }}" class="nav-link">الأدوات المتاحة</a>
-                <a href="{{ route('loans.my') }}" class="nav-link">طلباتي</a>
+                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">الرئيسية</a>
+                <a href="{{ route('tools.index') }}" class="nav-link {{ request()->routeIs('tools.*') || request()->routeIs('tool.show') ? 'active' : '' }}">الأدوات المتاحة</a>
+                <a href="{{ route('loans.my') }}" class="nav-link {{ request()->routeIs('loans.my') ? 'active' : '' }}">طلباتي</a>
                 <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                     @csrf
                     <button type="submit" class="nav-link" style="background: none; border: none; cursor: pointer;">تسجيل الخروج</button>

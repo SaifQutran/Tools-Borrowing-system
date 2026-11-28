@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Hall;
 use App\Models\LoanDetailKey;
 use Illuminate\Support\Facades\Auth;
@@ -34,18 +35,20 @@ class ToolController extends Controller
         $tools = $query->latest()->paginate(12);
         $toolTypes = ToolType::all();
 
-        $loanDetailKeys = LoanDetailKey::all();
-        $halls = Hall::all();
+        $loanDetailsPopupEnabled = AppSetting::bool('loan_details_popup_enabled', true);
+        $loanDetailKeys = $loanDetailsPopupEnabled ? LoanDetailKey::all() : collect();
+        $halls = $loanDetailsPopupEnabled ? Hall::all() : collect();
 
-        return view('user.tools.index', compact('tools', 'toolTypes', 'loanDetailKeys', 'halls'));
+        return view('user.tools.index', compact('tools', 'toolTypes', 'loanDetailKeys', 'halls', 'loanDetailsPopupEnabled'));
     }
 
     public function show(Tool $tool)
     {
         $tool->load('toolType');
-        $loanDetailKeys = LoanDetailKey::all();
-        $halls = Hall::all();
+        $loanDetailsPopupEnabled = AppSetting::bool('loan_details_popup_enabled', true);
+        $loanDetailKeys = $loanDetailsPopupEnabled ? LoanDetailKey::all() : collect();
+        $halls = $loanDetailsPopupEnabled ? Hall::all() : collect();
 
-        return view('user.tools.show', compact('tool', 'loanDetailKeys', 'halls'));
+        return view('user.tools.show', compact('tool', 'loanDetailKeys', 'halls', 'loanDetailsPopupEnabled'));
     }
 }

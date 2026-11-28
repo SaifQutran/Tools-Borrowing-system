@@ -28,6 +28,12 @@ echo Detected IP: **%LOCAL_IP%**
 echo Starting Laravel server at: **%APP_URL%**
 echo.
 
+:: Register or update the weekly SQLite backup task (Sunday at 2:00 AM).
+for /f "delims=" %%i in ('where php') do set "PHP_EXE=%%i"
+if not "%PHP_EXE%"=="" (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\register-weekly-backup.ps1" -ProjectPath "%~dp0" -PhpPath "%PHP_EXE%"
+)
+
 :: 3. Open the URL in the default browser (using start)
 start "" "%APP_URL%"
 

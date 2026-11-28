@@ -71,11 +71,13 @@
                                 <td>
                                     <a href="{{ route('admin.tools.edit', $tool) }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem; margin-left: 0.5rem;">تعديل</a>
                                     <button onclick='showQR({{ $tool->id }}, @json($tool->name), @json($tool->code))' class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem; margin-left: 0.5rem;">QR</button>
-                                    <form method="POST" action="{{ route('admin.tools.destroy', $tool) }}" style="display: inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem;" onclick="return confirm('هل أنت متأكد؟')">حذف</button>
-                                    </form>
+                                    @if(auth()->user()->isSuperAdmin())
+                                        <form method="POST" action="{{ route('admin.tools.destroy', $tool) }}" style="display: inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem;" onclick="return confirm('هل أنت متأكد؟')">حذف</button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @empty
@@ -86,7 +88,8 @@
             </div>
         </div>
 
-        <div class="mt-3">{{ $tools->links() }}</div>
+        <div class="m-3">{{ $tools->links() }}</div>
+        
         <form method="POST" action="{{ route('admin.tools.import') }}" enctype="multipart/form-data" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
             @csrf
             <input type="file" name="tools_file" accept=".xlsx,.csv" required class="form-control" style="max-width: 260px;">

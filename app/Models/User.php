@@ -30,6 +30,7 @@ class User extends Authenticatable
         'department_id',
         'phone',
         'is_approved',
+        'must_change_password',
     ];
 
     /**
@@ -53,6 +54,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_approved' => 'boolean',
+            'must_change_password' => 'boolean',
         ];
     }
 
@@ -75,5 +77,21 @@ class User extends Authenticatable
     public function loanRequests()
     {
         return $this->hasMany(LoanRequest::class);
+    }
+
+    // Role Helpers
+    public function isAdmin(): bool
+    {
+        return in_array($this->role, ['admin', 'sub_admin']);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isSubAdmin(): bool
+    {
+        return $this->role === 'sub_admin';
     }
 }

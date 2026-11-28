@@ -183,12 +183,22 @@ select.form-control {
     overflow: hidden;
 }
 
-.table th {
+.table thead{
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+
+}
+.table th {
+    /* background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); */
     color: var(--white);
+    /* border-right: solid white; */
+    border-left: solid white;
+    border-width: 1px;
     padding: 1rem;
     text-align: right;
     font-weight: 600;
+}
+.table th:last-child {
+    border-left: none;
 }
 
 .table td {
@@ -198,6 +208,11 @@ select.form-control {
 
 .table tr:hover {
     background: var(--gray-50);
+}
+
+.table thead tr:hover {
+    background: var(--primary-dark);
+    transition: all ease-in-out 0.2s;
 }
 
 /* Badges */
@@ -258,6 +273,11 @@ select.form-control {
 
 .nav-link:hover {
     background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
 }
 
 /* Grid */
@@ -475,3 +495,149 @@ select.form-control {
         font-size: 1.25rem;
     }
 }
+
+/* ==========================================================================
+   Pagination Styling (Laravel Blade & RTL Support)
+   ========================================================================== */
+nav[role="navigation"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-top: 1.5rem;
+    border: 1px solid var(--gray-200);
+}
+
+/* Fix SVG sizing in pagination links */
+nav[role="navigation"] svg,
+.pagination svg {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    display: inline-block;
+    vertical-align: middle;
+    fill: currentColor;
+}
+
+/* Page Summary text */
+nav[role="navigation"] p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+nav[role="navigation"] p span.font-medium,
+nav[role="navigation"] p span.font-semibold {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Pagination container alignment & helper classes */
+nav[role="navigation"] .hidden {
+    display: none;
+}
+nav[role="navigation"] .flex {
+    display: flex;
+}
+nav[role="navigation"] .items-center {
+    align-items: center;
+}
+nav[role="navigation"] .justify-between {
+    justify-content: space-between;
+}
+nav[role="navigation"] .flex-1 {
+    flex: 1 1 0%;
+}
+
+@media (min-width: 640px) {
+    nav[role="navigation"] .sm\:flex {
+        display: flex !important;
+    }
+    nav[role="navigation"] .sm\:hidden {
+        display: none !important;
+    }
+    nav[role="navigation"] .sm\:items-center {
+        align-items: center;
+    }
+    nav[role="navigation"] .sm\:justify-between {
+        justify-content: space-between;
+    }
+    nav[role="navigation"] .sm\:flex-1 {
+        flex: 1 1 0%;
+    }
+}
+
+/* Link items container */
+nav[role="navigation"] span.relative.z-0.inline-flex,
+ul.pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    box-shadow: none !important;
+}
+
+/* Base button styles for links & spans */
+nav[role="navigation"] a,
+nav[role="navigation"] span[aria-current="page"] > span,
+nav[role="navigation"] span[aria-disabled="true"] > span,
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.3rem;
+    height: 2.3rem;
+    padding: 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px !important;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+    font-family: 'Cairo', sans-serif;
+    margin: 0 1px;
+}
+
+/* Hover State */
+nav[role="navigation"] a:hover,
+.page-link:hover {
+    background: var(--primary-light);
+    color: var(--white) !important;
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+}
+
+/* Active Page State */
+nav[role="navigation"] span[aria-current="page"] > span,
+.page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: var(--white) !important;
+    border-color: var(--primary) !important;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Disabled State */
+nav[role="navigation"] span[aria-disabled="true"] > span,
+.page-item.disabled .page-link {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--gray-100) !important;
+    color: var(--gray-400) !important;
+    border-color: var(--gray-200) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+

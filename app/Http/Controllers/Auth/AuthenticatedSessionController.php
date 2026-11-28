@@ -28,8 +28,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if (Auth::user()->must_change_password) {
+            return redirect()->route('password.change');
+        }
+
         // Redirect based on role
-        if (Auth::user()->role == 'admin') {
+        if (Auth::user()->isAdmin()) {
             return redirect()->intended(route('admin.dashboard'));
         }
 

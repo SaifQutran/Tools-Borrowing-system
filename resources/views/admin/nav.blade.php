@@ -5,11 +5,11 @@
             <h3 style="color: var(--white); margin: 0;">نظام استعارة الأدوات - لوحة الإدارة</h3>
         </div>
         <div style="display: flex; gap: 1rem; align-items: center;">
-            <a href="{{ route('admin.dashboard') }}" class="nav-link">الرئيسية</a>
-            <a href="{{ route('admin.tools.index') }}" class="nav-link">الأدوات</a>
-            <a href="{{ route('admin.loans.index') }}" class="nav-link">الطلبات</a>
-            <a href="{{ route('admin.users.index') }}" class="nav-link">المستخدمين</a>
-            <a href="{{ route('admin.settings.index') }}" class="nav-link">الإعدادات</a>
+            <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">الرئيسية</a>
+            <a href="{{ route('admin.tools.index') }}" class="nav-link {{ request()->routeIs('admin.tools.*') ? 'active' : '' }}">الأدوات</a>
+            <a href="{{ route('admin.loans.index') }}" class="nav-link {{ request()->routeIs('admin.loans.*') ? 'active' : '' }}">الطلبات</a>
+            <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">المستخدمين</a>
+            <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">الإعدادات</a>
             <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                 @csrf
                 <button type="submit" class="nav-link" style="background: none; border: none; cursor: pointer;">تسجيل الخروج</button>

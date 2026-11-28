@@ -42,7 +42,7 @@ class ToolController extends Controller
 
         $tool = Tool::create($validated);
         
-        // Generate QR code
+        
         $this->generateQRCode($tool);
 
         return redirect()->route('admin.tools.index')->with('success', 'تم إضافة الأداة بنجاح');
@@ -165,6 +165,10 @@ class ToolController extends Controller
 
     public function destroy(Tool $tool)
     {
+        if (!auth()->user()->isSuperAdmin()) {
+            return redirect()->route('admin.tools.index')->with('error', 'غير مصرح لك بالحذف. هذه الصلاحية للأدمن الرئيسي فقط.');
+        }
+
         $tool->delete();
         return redirect()->route('admin.tools.index')->with('success', 'تم حذف الأداة بنجاح');
     }

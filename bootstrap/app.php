@@ -11,13 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })->withMiddleware(function (Middleware $middleware): void {
-
         $middleware->alias([
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         ]);
-
+        $middleware->web(append: [\App\Http\Middleware\ForcePasswordChange::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

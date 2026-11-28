@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Hall;
 use App\Models\LoanDetailKey;
 use App\Models\LoanRequest;
@@ -49,12 +50,16 @@ class LoanRequestController extends Controller
             return back()->with('error', 'لديك طلب قائم لهذه الأداة بالفعل');
         }
 
+        $details = AppSetting::bool('loan_details_popup_enabled', true)
+            ? $request->input('details', [])
+            : [];
+
         LoanRequest::create([
             'user_id' => auth()->id(),
             'tool_id' => $tool->id,
             'status' => 'pending',
             'request_date' => now(),
-            'admin_notes' => json_encode($this->formatLoanDetails($request->input('details', [])), JSON_UNESCAPED_UNICODE),
+            'admin_notes' => json_encode($this->formatLoanDetails($details), JSON_UNESCAPED_UNICODE),
         ]);
         $tool->update(['status' => 'requested']);
 
