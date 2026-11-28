@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - نظام استعارة الأدوات test </title>
+    <title>تسجيل الدخول - نظام استعارة الأدوات</title>
     @vite(['resources/css/app.css'])
 </head>
 <body>
@@ -13,7 +13,7 @@
                 <div style="display: inline-block; margin-bottom: 1rem;">
                     <img src="{{ asset('storage/logo.png') }}" alt="Logo" class="logo-bg-white" style="height: 80px; width: auto;">
                 </div>
-                <h2>تسجيل الدخول</h2>
+                <h2>تسجيل الدخول test</h2>
                 <p style="color: var(--gray-600); font-size: 0.9rem;">نظام استعارة الأدوات والمعدات التعليمية</p>
             </div>
 
