@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - نظام استعارة الأدوات</title>
+    <title>تسجيل الدخول - نظام استعارة الأدوات test </title>
     @vite(['resources/css/app.css'])
 </head>
 <body>
